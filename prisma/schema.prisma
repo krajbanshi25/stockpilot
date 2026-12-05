@@ -1,0 +1,81 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Note that some adapters may set a maximum length for the String type by default, please ensure your strings are long
+// enough when changing adapters.
+// See https://www.prisma.io/docs/orm/reference/prisma-schema-reference#string for more information
+datasource db {
+  provider = "sqlite"
+  url      = "file:dev.sqlite"
+}
+
+model Session {
+  id            String    @id
+  shop          String
+  state         String
+  isOnline      Boolean   @default(false)
+  scope         String?
+  expires       DateTime?
+  accessToken   String
+  userId        BigInt?
+  firstName     String?
+  lastName      String?
+  email         String?
+  accountOwner  Boolean   @default(false)
+  locale        String?
+  collaborator  Boolean?  @default(false)
+  emailVerified Boolean?  @default(false)
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+}
+
+// ---------- StockPilot ----------
+
+model ShopSettings {
+  shop             String   @id
+  alertsEnabled    Boolean  @default(true)
+  defaultThreshold Int      @default(5)
+  slackWebhookUrl  String?
+  alertEmail       String?
+  updatedAt        DateTime @updatedAt
+}
+
+model ThresholdOverride {
+  id        Int      @id @default(autoincrement())
+  shop      String
+  variantId String
+  threshold Int
+  updatedAt DateTime @updatedAt
+
+  @@unique([shop, variantId])
+}
+
+// Remembers whether a variant is currently "low" so we alert only once per dip.
+model StockState {
+  id          Int       @id @default(autoincrement())
+  shop        String
+  variantId   String
+  isLow       Boolean   @default(false)
+  lastAlertAt DateTime?
+  updatedAt   DateTime  @updatedAt
+
+  @@unique([shop, variantId])
+}
+
+model AlertLog {
+  id          Int      @id @default(autoincrement())
+  shop        String
+  variantId   String
+  variantName String
+  available   Int
+  threshold   Int
+  channels    String // e.g. "app,slack,email"
+  isTest      Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  @@index([shop, createdAt])
+}
