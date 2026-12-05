@@ -2,7 +2,7 @@
 
 StockPilot is an embedded Shopify admin app. It watches inventory and alerts the merchant before best-sellers sell out.
 
-**Showcase page:** https://stockpilot-demo-kr.netlify.app (the app itself runs inside a Shopify dev store).
+**Showcase page:** https://stockpilot-demo-kr.netlify.app (the app itself runs inside a Shopify dev store) · **Code:** https://github.com/krajbanshi25/stockpilot
 
 - **Dashboard:** counts of tracked, low and out-of-stock variants, a restock list sorted by urgency (each row links to the product in Shopify admin), and recent alerts.
 - **Thresholds:** a shop-wide default, plus a custom threshold per variant. You can search by product name or SKU.
